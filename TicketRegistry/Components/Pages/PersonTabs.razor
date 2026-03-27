@@ -1,0 +1,35 @@
+﻿@page "/events/{EventId:int}/tabs"
+@using TicketRegistry.Domain
+@using TicketRegistry.Services
+@inject TabService TabService
+
+<MudPaper Class="pa-4">
+    <MudText Typo="Typo.h5">Tabs for event @EventId</MudText>
+    <MudDivider Class="my-2" />
+
+    <MudTable Items="@openTabs" Hover="true" Dense="true">
+        <HeaderContent>
+            <MudTh>Person</MudTh>
+            <MudTh>Status</MudTh>
+            <MudTh Style="align-content: end">Total</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Person">@context.PersonName</MudTd>
+            <MudTd DataLabel="Status">Open</MudTd>
+            <MudTd DataLabel="Total" Style="align-content: end">@GetTabTotal(context).ToString("0.00") €</MudTd>
+        </RowTemplate>
+    </MudTable>
+</MudPaper>
+
+@code {
+    [Parameter] public int EventId { get; set; }
+    private List<PersonTab> openTabs = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        openTabs = await TabService.GetOpenTabsForEventAsync(EventId);
+    }
+
+    private decimal GetTabTotal(PersonTab tab)
+        => tab.Items.Where(i => !i.IsVoided).Sum(i => i.TotalPrice);
+}

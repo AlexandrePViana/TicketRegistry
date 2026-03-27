@@ -1,0 +1,105 @@
+﻿@page "/products"
+@using TicketRegistry.Domain
+@using TicketRegistry.Services
+@using TicketRegistry.Components.Dialogs
+@inject ProductService ProductService
+@inject IDialogService Dialog
+@inject ISnackbar Snackbar
+
+<MudPaper Class="pa-4">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+        <MudText Typo="Typo.h5">Products</MudText>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="ShowAddDialog">
+            Add Product
+        </MudButton>
+    </MudStack>
+
+    <MudDivider Class="my-2" />
+
+    <MudTable Items="@products" Hover="true" Dense="true">
+        <HeaderContent>
+            <MudTh>Name</MudTh>
+            <MudTh>Category</MudTh>
+            <MudTh>Price</MudTh>
+            <MudTh>Active</MudTh>
+            <MudTh></MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Name">@context.Name</MudTd>
+            <MudTd DataLabel="Category">@context.Category</MudTd>
+            <MudTd DataLabel="Price">@context.DefaultPrice.ToString("0.00") €</MudTd>
+            <MudTd DataLabel="Active">
+                <MudToggleIconButton Toggled="@context.IsActive"
+                                     Disabled="true"
+                                     Icon="@Icons.Material.Filled.Cancel"
+                                     ToggledIcon="@Icons.Material.Filled.CheckCircle"
+                                     Color="Color.Error"
+                                     ToggledColor="Color.Success" />
+            </MudTd>
+            <MudTd>
+                <MudButton Size="Size.Small" Variant="Variant.Outlined" OnClick="@(() => EditProduct(context))">
+                    Edit
+                </MudButton>
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+</MudPaper>
+
+@code {
+    private List<Product> products = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProducts();
+    }
+
+    private async Task LoadProducts()
+    {
+        products = await ProductService.GetAllAsync(includeInactive: true);
+        StateHasChanged();
+    }
+
+    private async Task ShowAddDialog()
+    {
+        var parameters = new DialogParameters
+        {
+            [nameof(AddProductDialog.Parameters)] = new Product()
+        };
+        var options = new DialogOptions
+        {
+            MaxWidth = MaxWidth.Medium,
+            FullWidth = true
+        };
+        var dialog = await Dialog.ShowAsync<AddProductDialog>("Add Product", parameters, options);
+
+        var result = await dialog.Result;
+
+        if (result is not null && !result.Canceled)
+            await LoadProducts();
+    }
+
+    private async Task EditProduct(Product product)
+    {
+        var parameters = new DialogParameters
+        {
+            [nameof(AddProductDialog.Parameters)] = new Product
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Category = product.Category,
+                DefaultPrice = product.DefaultPrice,
+                IsActive = product.IsActive
+            }
+        };
+        var options = new DialogOptions
+        {
+            MaxWidth = MaxWidth.Medium,
+            FullWidth = true
+        };
+        var dialog = await Dialog.ShowAsync<AddProductDialog>("Edit Product", parameters,options);
+        var result = await dialog.Result;
+
+        if (result is not null && !result.Canceled)
+            await LoadProducts();
+    }
+}

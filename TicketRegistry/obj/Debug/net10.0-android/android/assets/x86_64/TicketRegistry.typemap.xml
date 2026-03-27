@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="TicketRegistry" mvid="954cacfdd2a54894aa4495a958f60f29">
+  <java-to-managed>
+    <entry java-name="crc64e88335867d2f9a64/MainActivity" managed-name="TicketRegistry.MainActivity, TicketRegistry" managed-type-token-id="33554453" />
+    <entry java-name="crc64e88335867d2f9a64/MainApplication" managed-name="TicketRegistry.MainApplication, TicketRegistry" managed-type-token-id="33554454" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc64e88335867d2f9a64/MainActivity" managed-name="TicketRegistry.MainActivity, TicketRegistry" managed-type-token-id="33554453" />
+    <entry java-name="crc64e88335867d2f9a64/MainApplication" managed-name="TicketRegistry.MainApplication, TicketRegistry" managed-type-token-id="33554454" />
+  </managed-to-java>
+</api>

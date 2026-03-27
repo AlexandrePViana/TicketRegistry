@@ -32,12 +32,12 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>uitr682ttj</Fingerprint>
-      <Integrity>yuuIc12zoTyqslCt84wQxdfqcpSrErYtG/teBf+mX3E=</Integrity>
+      <Fingerprint>cp1dsskj9e</Fingerprint>
+      <Integrity>ICrC55ZcHIS9oirKhbEH2ZAc7/wXgmiqZ4hLVkYjJBA=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <FileLength>1106</FileLength>
-      <LastWriteTime>Tue, 24 Mar 2026 01:03:16 GMT</LastWriteTime>
+      <FileLength>1088</FileLength>
+      <LastWriteTime>Tue, 24 Mar 2026 01:08:01 GMT</LastWriteTime>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))</OriginalItemSpec>
     </StaticWebAsset>
     <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\TicketRegistry.styles.css'))">

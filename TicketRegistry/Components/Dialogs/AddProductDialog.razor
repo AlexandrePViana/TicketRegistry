@@ -1,0 +1,69 @@
+﻿@using TicketRegistry.Domain
+@using TicketRegistry.Services
+@inject ProductService ProductService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <DialogContent>
+        <MudForm @ref="_form">
+            <MudTextField @bind-Value="Parameters.Name" Label="Name" Required="true" Class="mt-2" />
+            <MudTextField @bind-Value="Parameters.Category" Label="Category" Class="mt-2" />
+            <MudNumericField @bind-Value="Parameters.DefaultPrice"
+                             Label="Price"
+                             Required="true"
+                             Adornment="Adornment.End"
+                             AdornmentText="€"
+                             Class="mt-2" />
+            <MudSwitch @bind-Value="Parameters.IsActive" Color="Color.Primary" Class="mt-2">
+                Active
+            </MudSwitch>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary"
+                   OnClick="Submit"
+                   Disabled="!IsValid">
+            Save
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public Product Parameters { get; set; } = new();
+
+    private MudForm? _form;
+
+    private bool IsValid =>
+        !string.IsNullOrWhiteSpace(Parameters.Name) && Parameters.DefaultPrice > 0;
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        if (!IsValid)
+            return;
+
+        try
+        {
+            if (Parameters.Id == 0)
+            {
+                await ProductService.CreateAsync(Parameters.Name, Parameters.DefaultPrice, Parameters.Category);
+                Snackbar.Add("Product created", Severity.Success);
+            }
+            else
+            {
+                await ProductService.UpdateAsync(Parameters.Id, Parameters.Name, Parameters.DefaultPrice, Parameters.Category, Parameters.IsActive);
+                Snackbar.Add("Product updated", Severity.Success);
+            }
+
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+}

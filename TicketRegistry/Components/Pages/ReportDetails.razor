@@ -1,0 +1,105 @@
+﻿@page "/reports/{EventId:int}"
+@using TicketRegistry.Domain
+@using TicketRegistry.Services
+@inject ReportingService ReportingService
+@inject EventService EventService
+
+<MudPaper Class="pa-4">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+        <MudText Typo="Typo.h5">@($"Report — {_eventName}")</MudText>
+        <MudButton Color="Color.Info" Variant="Variant.Outlined" Href="/reports">
+            Back to Reports
+        </MudButton>
+    </MudStack>
+
+    <MudDivider Class="my-2" />
+
+    <MudGrid Spacing="3" Class="mb-4">
+        <MudItem xs="12" sm="3">
+            <MudPaper Class="pa-4" Elevation="2">
+                <MudStack AlignItems="AlignItems.Center" Spacing="1">
+                    <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Color="Color.Primary" Size="Size.Large" />
+                    <MudText Typo="Typo.h5">@_totalSales.ToString("0.00") €</MudText>
+                    <MudText Typo="Typo.caption">Total Sold</MudText>
+                </MudStack>
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" sm="3">
+            <MudPaper Class="pa-4" Elevation="2">
+                <MudStack AlignItems="AlignItems.Center" Spacing="1">
+                    <MudIcon Icon="@Icons.Material.Filled.Money" Color="Color.Success" Size="Size.Large" />
+                    <MudText Typo="Typo.h5">@_cashTotal.ToString("0.00") €</MudText>
+                    <MudText Typo="Typo.caption">Cash</MudText>
+                </MudStack>
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" sm="3">
+            <MudPaper Class="pa-4" Elevation="2">
+                <MudStack AlignItems="AlignItems.Center" Spacing="1">
+                    <MudIcon Icon="@Icons.Material.Filled.CreditCard" Color="Color.Info" Size="Size.Large" />
+                    <MudText Typo="Typo.h5">@_cardTotal.ToString("0.00") €</MudText>
+                    <MudText Typo="Typo.caption">Card</MudText>
+                </MudStack>
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" sm="3">
+            <MudPaper Class="pa-4" Elevation="2">
+                <MudStack AlignItems="AlignItems.Center" Spacing="1">
+                    <MudIcon Icon="@Icons.Material.Filled.WarningAmber" Color="Color.Warning" Size="Size.Large" />
+                    <MudText Typo="Typo.h5">@_missingAmount.ToString("0.00") €</MudText>
+                    <MudText Typo="Typo.caption">Unpaid</MudText>
+                </MudStack>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudText Typo="Typo.h6" Class="mb-2">Sales by Product</MudText>
+
+    <MudTable Items="@_productSales" Hover="true" Dense="true" Striped="true">
+        <HeaderContent>
+            <MudTh>Product</MudTh>
+            <MudTh>Category</MudTh>
+            <MudTh Style="align-content: end">Qty Sold</MudTh>
+            <MudTh Style="align-content: end">Revenue</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Product">@context.ProductName</MudTd>
+            <MudTd DataLabel="Category">@context.Category</MudTd>
+            <MudTd DataLabel="Qty Sold" Style="align-content: end">
+                <MudChip T="int" Color="Color.Primary" Variant="Variant.Outlined" Size="Size.Small">
+                    @context.TotalQuantity
+                </MudChip>
+            </MudTd>
+            <MudTd DataLabel="Revenue" Style="align-content: end">
+                @context.TotalRevenue.ToString("0.00") €
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+</MudPaper>
+
+@code {
+    [Parameter] public int EventId { get; set; }
+
+    private string _eventName = string.Empty;
+    private decimal _totalSales;
+    private decimal _cashTotal;
+    private decimal _cardTotal;
+    private decimal _missingAmount;
+    private List<ProductSalesSummaryDTO> _productSales = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var all = await EventService.GetAllEventsAsync();
+        _eventName = all.FirstOrDefault(e => e.Id == EventId)?.Name ?? $"Event {EventId}";
+
+        var (cash, card) = await ReportingService.GetEventPaymentsByMethodAsync(EventId);
+        _cashTotal = cash;
+        _cardTotal = card;
+        _totalSales = await ReportingService.GetEventTotalSalesAsync(EventId);
+        _missingAmount = await ReportingService.GetEventMissingAmountAsync(EventId);
+        _productSales = await ReportingService.GetProductSalesAsync(EventId);
+    }
+}

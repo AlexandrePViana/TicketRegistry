@@ -571,3 +571,15 @@ E:\GitHub\TicketRegistry\TicketRegistry\obj\Debug\net10.0-windows10.0.19041.0\wi
 E:\GitHub\TicketRegistry\TicketRegistry\obj\Debug\net10.0-windows10.0.19041.0\win-x64\qualifiers.txt
 E:\GitHub\TicketRegistry\TicketRegistry\obj\Debug\net10.0-windows10.0.19041.0\win-x64\qualifiers.txt.intermediate
 E:\GitHub\TicketRegistry\TicketRegistry\obj\Debug\net10.0-windows10.0.19041.0\win-x64\MultipleQualifiersPerDimensionFound.txt
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Microsoft.Data.Sqlite.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Microsoft.EntityFrameworkCore.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Microsoft.EntityFrameworkCore.Abstractions.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Microsoft.EntityFrameworkCore.Relational.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Microsoft.EntityFrameworkCore.Sqlite.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Microsoft.Extensions.Caching.Abstractions.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Microsoft.Extensions.Caching.Memory.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Microsoft.Extensions.DependencyModel.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SQLitePCLRaw.batteries_v2.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SQLitePCLRaw.core.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\SQLitePCLRaw.provider.e_sqlite3.dll
+E:\GitHub\TicketRegistry\TicketRegistry\bin\Debug\net10.0-windows10.0.19041.0\win-x64\e_sqlite3.dll

@@ -12,17 +12,17 @@
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tpyy45fx3p"},{"Name":"integrity","Value":"sha256-QcwD2wcY2UhkClHha5yTzE2f7ROxe\u002BBZyr1pRP5SO7A="},{"Name":"label","Value":"app.css"}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"3345"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022QcwD2wcY2UhkClHha5yTzE2f7ROxe\u002BBZyr1pRP5SO7A=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 00:57:31 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="index.cp1dsskj9e.html">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"cp1dsskj9e"},{"Name":"integrity","Value":"sha256-ICrC55ZcHIS9oirKhbEH2ZAc7/wXgmiqZ4hLVkYjJBA="},{"Name":"label","Value":"index.html"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1088"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\u0022ICrC55ZcHIS9oirKhbEH2ZAc7/wXgmiqZ4hLVkYjJBA=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 01:08:01 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="index.html">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-yuuIc12zoTyqslCt84wQxdfqcpSrErYtG/teBf\u002BmX3E="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1106"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\u0022yuuIc12zoTyqslCt84wQxdfqcpSrErYtG/teBf\u002BmX3E=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 01:03:16 GMT"}]]]></ResponseHeaders>
-    </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="index.uitr682ttj.html">
-      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\index.html'))</AssetFile>
-      <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"uitr682ttj"},{"Name":"integrity","Value":"sha256-yuuIc12zoTyqslCt84wQxdfqcpSrErYtG/teBf\u002BmX3E="},{"Name":"label","Value":"index.html"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1106"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\u0022yuuIc12zoTyqslCt84wQxdfqcpSrErYtG/teBf\u002BmX3E=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 01:03:16 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-ICrC55ZcHIS9oirKhbEH2ZAc7/wXgmiqZ4hLVkYjJBA="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1088"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\u0022ICrC55ZcHIS9oirKhbEH2ZAc7/wXgmiqZ4hLVkYjJBA=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 01:08:01 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="TicketRegistry.qlthuwo0im.styles.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\TicketRegistry.styles.css'))</AssetFile>

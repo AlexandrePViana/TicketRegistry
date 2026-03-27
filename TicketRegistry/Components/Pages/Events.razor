@@ -1,0 +1,114 @@
+﻿@page "/events"
+@using TicketRegistry.Domain
+@using TicketRegistry.Services
+@inject EventService EventService
+@inject ISnackbar Snackbar
+
+<MudPaper Class="pa-4">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+        <MudText Typo="Typo.h5">Events</MudText>
+
+        <MudStack Row="true" Spacing="2">
+            <MudTextField @bind-Value="_newEventName"
+                          Label="New event name"
+                          Variant="Variant.Outlined"
+                          Sizing="InputSizing.Auto"
+                          Style="min-width: 200px;" />
+            <MudButton Color="Color.Primary"
+                       Variant="Variant.Filled"
+                       Disabled="@string.IsNullOrWhiteSpace(_newEventName)"
+                       OnClick="CreateEvent">
+                Create
+            </MudButton>
+        </MudStack>
+    </MudStack>
+
+    <MudDivider Class="my-2" />
+
+    <MudTabs>
+        <MudTabPanel Text="Open">
+            <MudTable Items="@openEvents" Hover="true" Dense="true">
+                <HeaderContent>
+                    <MudTh>Name</MudTh>
+                    <MudTh>Start</MudTh>
+                    <MudTh>Status</MudTh>
+                    <MudTh Style="align-content: end"></MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Name">@context.Name</MudTd>
+                    <MudTd DataLabel="Start">@context.StartTime.ToLocalTime().ToString("g")</MudTd>
+                    <MudTd DataLabel="Status">
+                        <MudChip T="string" Color="Color.Success" Variant="Variant.Filled" Size="Size.Small">
+                            Open
+                        </MudChip>
+                    </MudTd>
+                    <MudTd Style="align-content: end">
+                        <MudButton Color="Color.Primary"
+                                   Size="Size.Small"
+                                   Class="mr-2"
+                                   Href="@($"/events/{context.Id}")">
+                            Open Tabs
+                        </MudButton>
+                        <MudButton Color="Color.Error"
+                                   Size="Size.Small"
+                                   Variant="Variant.Outlined"
+                                   OnClick="@(() => CloseEvent(context.Id))">
+                            Close
+                        </MudButton>
+                    </MudTd>
+                </RowTemplate>
+            </MudTable>
+        </MudTabPanel>
+
+        <MudTabPanel Text="Closed">
+            <MudTable Items="@closedEvents" Hover="true" Dense="true">
+                <HeaderContent>
+                    <MudTh>Name</MudTh>
+                    <MudTh>Start</MudTh>
+                    <MudTh>End</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Name">@context.Name</MudTd>
+                    <MudTd DataLabel="Start">@context.StartTime.ToLocalTime().ToString("g")</MudTd>
+                    <MudTd DataLabel="End">@context.EndTime?.ToLocalTime().ToString("g")</MudTd>
+                </RowTemplate>
+            </MudTable>
+        </MudTabPanel>
+    </MudTabs>
+</MudPaper>
+
+@code {
+    private List<Event> openEvents = new();
+    private List<Event> closedEvents = new();
+    private string _newEventName = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadEvents();
+    }
+
+    private async Task LoadEvents()
+    {
+        var all = await EventService.GetAllEventsAsync();
+        openEvents = all.Where(e => e.Status == EventStatus.Open).ToList();
+        closedEvents = all.Where(e => e.Status == EventStatus.Closed).ToList();
+    }
+
+    private async Task CreateEvent()
+    {
+        if (string.IsNullOrWhiteSpace(_newEventName))
+            return;
+
+        await EventService.CreateEventAsync(_newEventName.Trim());
+        _newEventName = string.Empty;
+        Snackbar.Add("Event created", Severity.Success);
+        await LoadEvents();
+    }
+
+    private async Task CloseEvent(int eventId)
+    {
+        await EventService.CloseEventAsync(eventId);
+        Snackbar.Add("Event closed", Severity.Info);
+        await LoadEvents();
+    }
+}

@@ -1,0 +1,80 @@
+﻿@page "/reports"
+@using TicketRegistry.Domain
+@using TicketRegistry.Services
+@inject EventService EventService
+@inject ReportingService ReportingService
+@inject NavigationManager Nav
+
+<MudPaper Class="pa-4">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
+        <MudText Typo="Typo.h5">Reports</MudText>
+        <MudButton Color="Color.Info" Variant="Variant.Outlined" Href="/events">
+            Back to Events
+        </MudButton>
+    </MudStack>
+
+    <MudDivider Class="my-2" />
+
+    <MudTable Items="@_rows" Hover="true" Dense="true" Striped="true">
+        <HeaderContent>
+            <MudTh>Event</MudTh>
+            <MudTh>Start</MudTh>
+            <MudTh>Status</MudTh>
+            <MudTh Style="align-content: end">Unpaid Tabs</MudTh>
+            <MudTh Style="align-content: end">Total Amount</MudTh>
+            <MudTh Style="align-content: end"></MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Event">@context.EventName</MudTd>
+            <MudTd DataLabel="Start">@context.StartTime.ToLocalTime().ToString("g")</MudTd>
+            <MudTd DataLabel="Status">
+                @if (context.IsOpen)
+                {
+                    <MudChip T="string" Color="Color.Success" Variant="Variant.Filled" Size="Size.Small">
+                        Ongoing
+                    </MudChip>
+                }
+                else
+                {
+                    <MudChip T="string" Color="Color.Default" Variant="Variant.Outlined" Size="Size.Small">
+                        Closed
+                    </MudChip>
+                }
+            </MudTd>
+            <MudTd DataLabel="Unpaid Tabs" Style="align-content: end">
+                @if (context.UnpaidTabs > 0)
+                {
+                    <MudChip T="int" Color="Color.Warning" Variant="Variant.Filled" Size="Size.Small">
+                        @context.UnpaidTabs
+                    </MudChip>
+                }
+                else
+                {
+                    <MudChip T="int" Color="Color.Success" Variant="Variant.Outlined" Size="Size.Small">
+                        0
+                    </MudChip>
+                }
+            </MudTd>
+            <MudTd DataLabel="Total Amount" Style="align-content: end">
+                @context.PayedAmount.ToString("0.00") €
+            </MudTd>
+            <MudTd Style="align-content: end">
+                <MudButton Size="Size.Small"
+                           Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Href="@($"/reports/{context.EventId}")">
+                    Open Report
+                </MudButton>
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+</MudPaper>
+
+@code {
+    private List<EventReportRowDTO> _rows = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _rows = await ReportingService.GetEventReportRowsAsync();
+    }
+}

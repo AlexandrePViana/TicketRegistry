@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="TicketRegistry.csproj" />
+  <Project Path="TicketRegistry.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

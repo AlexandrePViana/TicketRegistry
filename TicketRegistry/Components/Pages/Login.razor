@@ -1,0 +1,54 @@
+﻿@page "/login"
+@using TicketRegistry.Domain
+@using TicketRegistry.Services
+@inject LoginCodeService LoginCodeService
+@inject NavigationManager Nav
+@inject ISnackbar Snackbar
+
+<MudPaper Class="pa-4 max-width-400 mx-auto mt-8">
+    <MudStack Spacing="2">
+        <MudText Typo="Typo.h5">Operator Login</MudText>
+
+        <MudTextField @bind-Value="_code"
+                      Label="Login code"
+                      Variant="Variant.Outlined"
+                      InputType="InputType.Password"
+                      Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.VpnKey"
+                      Immediate="true"
+                      OnKeyDown="OnKeyDown" />
+
+        <MudButton Color="Color.Primary"
+                   Variant="Variant.Filled"
+                   Disabled="@string.IsNullOrWhiteSpace(_code)"
+                   OnClick="LoginAsync">
+            Login
+        </MudButton>
+    </MudStack>
+</MudPaper>
+
+@code {
+    private string _code = string.Empty;
+
+    private async Task LoginAsync()
+    {
+        var user = await LoginCodeService.ValidateCodeAsync(_code.Trim());
+        if (user is null)
+        {
+            Snackbar.Add("Invalid login code", Severity.Error);
+            return;
+        }
+
+        // TODO: store current user in some SessionState service
+        Snackbar.Add($"Welcome {user.DisplayName}", Severity.Success);
+        Nav.NavigateTo("/events");
+    }
+
+    private async Task OnKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+        {
+            await LoginAsync();
+        }
+    }
+}

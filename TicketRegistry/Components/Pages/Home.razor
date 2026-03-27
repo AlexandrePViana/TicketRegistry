@@ -1,5 +1,23 @@
 ﻿@page "/"
+@using TicketRegistry.Services
+@inject LoginCodeService LoginCodeService
+@inject NavigationManager Nav
+@inject ISnackbar Snackbar
 
-<h1>Hello, world!</h1>
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-8">
+    <MudPaper Class="pa-8 text-center" Elevation="5">
+        <MudIcon Icon="@Icons.Material.Filled.LocalCafe" Size="Size.Large" Color="Color.Primary" />
+        
+        <MudText Typo="Typo.h4" Class="mt-4 mb-2">
+            Tabs
+        </MudText>
+       
+    </MudPaper>
+</MudContainer>
 
-Welcome to your new app.
+@code {
+    private async Task QuickLogin()
+    {
+        Nav.NavigateTo("/login");
+    }
+}
